@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  merge_group:
+    branches: [main]
+    types: [checks_requested]
+
+permissions: {}
+
+jobs:
+  ci:
+    uses: $/.github/workflows/_ci.yaml
+    permissions:
+      contents: read
+
+  check-result:
+    needs: ci
+    runs-on: ubuntu-slim
+    if: always() && needs.ci.result != 'success'
+    steps:
+      - name: Exit with failure
+        run: exit 1

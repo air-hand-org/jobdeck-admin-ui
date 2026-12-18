@@ -1,0 +1,13 @@
+{
+  "bootstrap-sha": "bf41f1c50edb7ea6299d525a616c24e13b417973",
+  "packages": {
+    ".": {
+      "release-type": "simple",
+      "package-name": "jobdeck-admin-ui",
+      "draft": false,
+      "include-component-in-tag": false,
+      "force-tag-creation": true,
+      "always-update": true
+    }
+  }
+}
