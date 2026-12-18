@@ -1,10 +1,13 @@
-.PHONY: build lint test check-clean
+.DEFAULT_GOAL := build
+include ./mkfiles/cs.mk
 
-build:
-	dotnet build src -c Release
+.PHONY: build fmt lint test check-clean
 
-lint:
-	dotnet format src/Admin.csproj --verify-no-changes
+build: cs-build
+
+fmt: cs-fmt
+
+lint: cs-lint
 	@if [ -f smoke.sh ]; then shellcheck smoke.sh; fi
 
 test:
