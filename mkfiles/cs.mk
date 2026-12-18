@@ -1,5 +1,9 @@
 CS_SLN := Jobdeck.slnx
 
+.PHONY: cs-test
+cs-test:
+	dotnet test --solution $(CS_SLN) -c Release
+
 .PHONY: cs-restore cs-build cs-lint cs-fmt
 
 cs-restore:

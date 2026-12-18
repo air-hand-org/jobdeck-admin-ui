@@ -1,0 +1,45 @@
+@page "/flags"
+@inject FlagFile Store
+@{
+    var (flags, revision) = Store.Read();
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Feature flags · JobDeck Admin</title>
+    <style>
+        body { margin: 8vh auto; max-width: 48rem; padding: 1rem; background:#f4f6fa; color:#192945; font:16px system-ui }
+        small { color:#506681; letter-spacing:.1em }
+        article { background:white; padding:1.3rem; border:1px solid #dae1eb; border-radius:12px; margin:1rem 0; display:flex; align-items:center; gap:1rem; flex-wrap:wrap }
+        strong { flex:1; overflow-wrap:anywhere }
+        button { font:inherit; background:#174cb5; color:white; padding:.6rem 1rem; border:0; border-radius:7px; cursor:pointer }
+    </style>
+</head>
+<body>
+    <small>JOBDECK / ADMIN · LOCAL</small>
+    <h1>Feature flags</h1>
+    <p>Changes update the default variant in the local file.</p>
+    @foreach (var flag in flags)
+    {
+        <article>
+            <strong>@flag.Key</strong>
+            @if (FlagFile.Next(flag.Key, flag.Value) is string next)
+            {
+                <span>@(flag.Value?["defaultVariant"]?.ToString())</span>
+                <form method="post" action="/flags/change">
+                    <Microsoft.AspNetCore.Components.Forms.AntiforgeryToken />
+                    <input type="hidden" name="key" value="@flag.Key" />
+                    <input type="hidden" name="revision" value="@revision" />
+                    <button type="submit">Turn @next</button>
+                </form>
+            }
+            else
+            {
+                <span>Read only</span>
+            }
+        </article>
+    }
+</body>
+</html>
