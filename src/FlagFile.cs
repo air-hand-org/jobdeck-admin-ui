@@ -7,9 +7,10 @@ public sealed class FlagFile(string path)
 {
     private readonly Lock gate = new();
 
-    public static string? Next(JsonNode? node)
+    public static string? Next(string key, JsonNode? node)
     {
-        if (node is JsonObject flag && flag["state"]?.ToString() == "ENABLED" &&
+        if (!string.IsNullOrWhiteSpace(key) &&
+            node is JsonObject flag && flag["state"]?.ToString() == "ENABLED" &&
             !flag.ContainsKey("targeting") && flag["variants"] is JsonObject variants &&
             variants.Count == 2 && JsonNode.DeepEquals(variants["on"], JsonValue.Create(true)) &&
             JsonNode.DeepEquals(variants["off"], JsonValue.Create(false)))
@@ -29,7 +30,7 @@ public sealed class FlagFile(string path)
         lock (gate)
         {
             var (flags, current) = Read();
-            if (revision != current || Next(flags[key]) is not string next)
+            if (revision != current || Next(key, flags[key]) is not string next)
             {
                 return false;
             }

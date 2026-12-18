@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/Admin.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Admin.Tests/Admin.Tests.csproj" />
+  </Folder>
 </Solution>

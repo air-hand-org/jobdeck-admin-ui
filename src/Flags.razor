@@ -25,7 +25,7 @@
     {
         <article>
             <strong>@flag.Key</strong>
-            @if (FlagFile.Next(flag.Value) is string next)
+            @if (FlagFile.Next(flag.Key, flag.Value) is string next)
             {
                 <span>@(flag.Value?["defaultVariant"]?.ToString())</span>
                 <form method="post" action="/flags/change">

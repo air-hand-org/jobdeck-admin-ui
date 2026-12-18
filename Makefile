@@ -10,8 +10,8 @@ fmt: cs-fmt
 lint: cs-lint
 	@if [ -f smoke.sh ]; then shellcheck smoke.sh; fi
 
-test:
-	@if [ -f smoke.sh ]; then bash smoke.sh; else echo 'No smoke test yet.'; fi
+test: cs-test
+	bash smoke.sh
 
 check-clean:
 	@git status --short
