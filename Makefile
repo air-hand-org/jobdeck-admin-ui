@@ -1,5 +1,10 @@
 .DEFAULT_GOAL := build
 include ./mkfiles/cs.mk
+include ./mkfiles/licenses.mk
+
+.PHONY: image
+image:
+	docker build --load --tag jobdeck-admin-ui:ci .
 
 .PHONY: build fmt lint test check-clean
 

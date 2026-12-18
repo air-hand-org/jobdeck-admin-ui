@@ -1,0 +1,3 @@
+# Preserve original document bytes for the manifest hashes.
+nuget/packages/** -text
+nuget/source/** -text
