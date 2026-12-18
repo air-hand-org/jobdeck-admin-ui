@@ -1,5 +1,5 @@
 # jobdeck-admin-ui
-Local Blazor static SSR editor for flagd JSON. Requires the .NET 11 SDK.
+Local Blazor static SSR editor for flagd JSON. Use the .NET SDK specified in [global.json](global.json).
 
 ```sh
 cp -n flags.example.json flags.json
