@@ -6,13 +6,19 @@
     "config:recommended",
     ":semanticCommits"
   ],
-  "enabledManagers": ["custom.regex", "mise", "github-actions", "nuget"],
+  "enabledManagers": ["custom.regex", "mise", "github-actions", "nuget", "dockerfile"],
   "labels": ["dependencies"],
   "minimumReleaseAge": "3 days",
   "assigneesFromCodeOwners": true,
   "automerge": false,
   "automergeStrategy": "squash",
   "packageRules": [
+    {
+      "matchManagers": ["dockerfile"],
+      "matchPackageNames": ["mcr.microsoft.com/dotnet/aspnet"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional",
+      "semanticCommitType": "fix"
+    },
     {
       "matchManagers": ["nuget"],
       "semanticCommitType": "fix"
