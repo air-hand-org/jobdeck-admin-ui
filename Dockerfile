@@ -11,7 +11,7 @@ RUN dotnet restore src/Admin.csproj
 COPY src/ src/
 RUN dotnet publish src/Admin.csproj --no-restore -c Release -o /out -p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:11.0.1 AS admin-ui
+FROM mcr.microsoft.com/dotnet/aspnet:11.0.1-resolute-chiseled-extra AS admin-ui
 WORKDIR /app
 COPY --from=build /out/ ./
 COPY third_party/licenses/ /usr/share/licenses/jobdeck-admin-ui/third_party/
