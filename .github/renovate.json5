@@ -1,0 +1,35 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>aquaproj/aqua-renovate-config#2.16.0",
+    "helpers:pinGitHubActionDigestsToSemver",
+    "config:recommended",
+    ":semanticCommits"
+  ],
+  "enabledManagers": ["custom.regex", "mise", "github-actions", "nuget"],
+  "labels": ["dependencies"],
+  "minimumReleaseAge": "3 days",
+  "assigneesFromCodeOwners": true,
+  "automerge": false,
+  "automergeStrategy": "squash",
+  "packageRules": [
+    {
+      "matchManagers": ["nuget"],
+      "semanticCommitType": "fix"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["air-hand-org/jobdeck-actions"],
+      "minimumReleaseAge": "0 days"
+    },
+    {
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "matchUpdateTypes": ["major"],
+      "addLabels": ["major"],
+      "automerge": false
+    }
+  ]
+}
