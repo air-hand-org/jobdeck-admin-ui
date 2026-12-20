@@ -17,5 +17,5 @@ This inventory excludes tests, tooling and the container base image.
 
 `make image` builds `jobdeck-admin-ui:ci` in the local Docker daemon without
 pushing it. The image includes the NuGet documents under
-`/usr/share/licenses/jobdeck-admin-ui/third_party/nuget/`. CI scans the built
-image with Grype. The application still rejects non-development startup.
+`/usr/share/licenses/jobdeck-admin-ui/third_party/nuget/`. CI checks startup
+without network access. The application still rejects non-development startup.

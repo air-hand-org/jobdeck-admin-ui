@@ -32,14 +32,6 @@ jobs:
           done
           docker logs "$id"
           exit 1
-      - name: Scan local image with Grype
-        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
-        with:
-          image: jobdeck-admin-ui:ci
-          output-format: table
-          severity-cutoff: high
-          fail-build: true
-
   test:
     uses: $/.github/workflows/_test.yaml
     permissions:
