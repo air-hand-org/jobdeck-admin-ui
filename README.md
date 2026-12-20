@@ -19,3 +19,9 @@ This inventory excludes tests, tooling and the container base image.
 pushing it. The image includes the NuGet documents under
 `/usr/share/licenses/jobdeck-admin-ui/third_party/nuget/`. CI checks startup
 without network access. The application still rejects non-development startup.
+
+Publishing a stable GitHub release (`vMAJOR.MINOR.PATCH`) publishes a
+`linux/amd64` image to Artifact Registry and mirrors it to
+`ghcr.io/air-hand-org/jobdeck-admin-ui:<tag>`. Retry the release workflow
+to finish a missing mirror without replacing an existing Artifact Registry
+tag. Image publication does not deploy the application.
