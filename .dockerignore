@@ -1,0 +1,10 @@
+**
+!mise.toml
+!global.json
+!Directory.Build.props
+!src/**
+!third_party/licenses/**
+**/bin
+**/obj
+**/flags.json
+**/.env*

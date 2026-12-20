@@ -1,0 +1,69 @@
+name: Publish image
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.release.prerelease == false
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
+    env:
+      IMAGE_TAG: ${{ github.event.release.tag_name }}
+      AR_IMAGE: asia-northeast1-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/jobdeck-admin-ui/admin-ui:${{ github.event.release.tag_name }}
+      GHCR_IMAGE: ghcr.io/${{ github.repository }}:${{ github.event.release.tag_name }}
+    steps:
+      - name: Validate release tag
+        run: '[[ "$IMAGE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && "$GITHUB_REF" == "refs/tags/$IMAGE_TAG" ]]'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          token_format: access_token
+          create_credentials_file: false
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: asia-northeast1-docker.pkg.dev
+          username: oauth2accesstoken
+          password: ${{ steps.auth.outputs.access_token }}
+      - id: image
+        uses: air-hand-org/jobdeck-actions/actions/image-exists@95437c34420b93dc293ac274f933d220029e35c0 # v1.7.5
+        with:
+          image: ${{ env.AR_IMAGE }}
+      - name: Publish immutable release image
+        if: steps.image.outputs.exists != 'true'
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          platforms: linux/amd64
+          target: admin-ui
+          push: true
+          tags: ${{ env.AR_IMAGE }}
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Mirror the existing release image to GHCR
+        uses: air-hand-org/jobdeck-actions/actions/copy-image@95437c34420b93dc293ac274f933d220029e35c0 # v1.7.5
+        with:
+          src: ${{ env.AR_IMAGE }}
+          dest: ${{ env.GHCR_IMAGE }}
