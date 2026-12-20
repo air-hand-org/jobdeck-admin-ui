@@ -1,5 +1,10 @@
 CS_SLN := Jobdeck.slnx
 
+.PHONY: codeql-build
+codeql-build:
+	dotnet build $(CS_SLN) -c Release --no-incremental -p:UseSharedCompilation=false
+	dotnet build tools/NuGetDocuments -c Release --no-incremental -p:UseSharedCompilation=false
+
 .PHONY: cs-test
 cs-test:
 	dotnet test --solution $(CS_SLN) -c Release
