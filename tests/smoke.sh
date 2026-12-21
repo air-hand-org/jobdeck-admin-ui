@@ -19,13 +19,14 @@ cleanup() {
 trap cleanup EXIT
 curl -fsS --max-time 10 --retry 5 --retry-connrefused -c "$work/cookies" "$url/flags" -o "$work/page"
 grep -q cloudsql-retry-suppression "$work/page"
+grep -q 'name="key" value="demo-hello-enabled"' "$work/page"
 grep -q 'Turn on' "$work/page"
 post() {
-    curl -sS --max-time 10 -b "$work/cookies" -o /dev/null -w '%{http_code}' -d key=cloudsql-retry-suppression "$@" "$url/flags/change"
+    curl -sS --max-time 10 -b "$work/cookies" -o /dev/null -w '%{http_code}' -d key=demo-hello-enabled "$@" "$url/flags/change"
 }
 test "$(post)" = 400
 field() {
-    grep -o "name=\"$1\" value=\"[^\"]*" "$work/page" | cut -d '"' -f4
+    grep -o "name=\"$1\" value=\"[^\"]*" "$work/page" | cut -d '"' -f4 | sed -n '1p'
 }
 token=$(field __RequestVerificationToken)
 revision=$(field revision)
