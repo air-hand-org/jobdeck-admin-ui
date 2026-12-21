@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/air-hand-org/jobdeck-admin-ui/compare/v1.2.0...v1.3.0) (2026-12-21)
+
+
+### Features
+
+* add make setup for local development and dispatch published images ([#15](https://github.com/air-hand-org/jobdeck-admin-ui/issues/15)) ([1a8124f](https://github.com/air-hand-org/jobdeck-admin-ui/commit/1a8124f23b35904ed94d4cf4718ad29f77ca453c))
+
 ## [1.2.0](https://github.com/air-hand-org/jobdeck-admin-ui/compare/v1.1.0...v1.2.0) (2026-12-21)
 
 
