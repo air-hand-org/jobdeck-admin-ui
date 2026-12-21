@@ -67,3 +67,11 @@ jobs:
         with:
           src: ${{ env.AR_IMAGE }}
           dest: ${{ env.GHCR_IMAGE }}
+
+  release-dispatch:
+    if: github.event.release.prerelease == false
+    needs: publish
+    uses: air-hand-org/jobdeck-actions/.github/workflows/reusable-release-dispatch.yaml@95437c34420b93dc293ac274f933d220029e35c0 # v1.7.5
+    with:
+      service-names: admin-ui
+    secrets: inherit

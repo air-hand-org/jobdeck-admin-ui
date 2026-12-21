@@ -36,4 +36,6 @@ Publishing a stable GitHub release (`vMAJOR.MINOR.PATCH`) publishes a
 `linux/amd64` image to Artifact Registry and mirrors it to
 `ghcr.io/air-hand-org/jobdeck-admin-ui:<tag>`. Retry the release workflow
 to finish a missing mirror without replacing an existing Artifact Registry
-tag. Image publication does not deploy the application.
+tag. After both registries are updated, the workflow notifies `air-hand-org/jobdeck`
+to propose an `admin-ui` version update in `environments/production.yaml`.
+This does not deploy the application.
