@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0](https://github.com/air-hand-org/jobdeck-admin-ui/compare/v1.1.0...v1.2.0) (2026-12-21)
+
+
+### Features
+
+* allow configurable HTTP bindings behind the local Aspire proxy ([#11](https://github.com/air-hand-org/jobdeck-admin-ui/issues/11)) ([460f1cf](https://github.com/air-hand-org/jobdeck-admin-ui/commit/460f1cf80a31294778d8d717342fac77b43633c3))
+* store editable flags in the local GCS emulator ([#12](https://github.com/air-hand-org/jobdeck-admin-ui/issues/12)) ([5bd2782](https://github.com/air-hand-org/jobdeck-admin-ui/commit/5bd2782be09a470113474d968c89956c7fc38cae))
+
 ## [1.1.0](https://github.com/air-hand-org/jobdeck-admin-ui/compare/v1.0.0...v1.1.0) (2026-12-20)
 
 
