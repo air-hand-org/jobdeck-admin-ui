@@ -1,5 +1,222 @@
 [
   {
+    "id": "Google.Api.Gax.Rest",
+    "version": "4.13.1",
+    "source": "restored-nupkg",
+    "packagePath": "google.api.gax.rest/4.13.1/google.api.gax.rest.4.13.1.nupkg",
+    "nupkgSha256": "e192e9a74fe269dccdc63cbdecb24e826f97ed2278272d05f6d811319b944a38",
+    "nuspecPath": "Google.Api.Gax.Rest.nuspec",
+    "licenseType": "expression",
+    "license": "BSD-3-Clause",
+    "licenseUrl": "https://licenses.nuget.org/BSD-3-Clause",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/googleapis/gax-dotnet",
+      "commit": "045668b443d4db71b55bc6de5a47be4df968a6c8"
+    },
+    "status": "original-license-collected",
+    "declaredLicenseFileMissing": false,
+    "sourceRetrieval": "not-needed-package-license-present",
+    "sourceResolution": null,
+    "documents": [
+      {
+        "path": "LICENSE",
+        "sha256": "91fbc1a9b888a07fd788cd24faa60db542f981b56eabe72e4d6439488869c52a",
+        "bytes": 1475
+      }
+    ],
+    "sourceDocuments": [],
+    "sourceAttempts": [],
+    "errors": [],
+    "attributionScope": "Bundled documents first; fallback checks standard repository-root names only. A collected LICENSE does not establish complete attribution. Packaged licenses may omit source NOTICE files; those are not probed when a package license is present."
+  },
+  {
+    "id": "Google.Api.Gax",
+    "version": "4.13.1",
+    "source": "restored-nupkg",
+    "packagePath": "google.api.gax/4.13.1/google.api.gax.4.13.1.nupkg",
+    "nupkgSha256": "663e425f1ec765ae8db4ed2f6c63fa7cbaf5fb3c485cb29dcc16c1d010ceec38",
+    "nuspecPath": "Google.Api.Gax.nuspec",
+    "licenseType": "expression",
+    "license": "BSD-3-Clause",
+    "licenseUrl": "https://licenses.nuget.org/BSD-3-Clause",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/googleapis/gax-dotnet",
+      "commit": "045668b443d4db71b55bc6de5a47be4df968a6c8"
+    },
+    "status": "original-license-collected",
+    "declaredLicenseFileMissing": false,
+    "sourceRetrieval": "not-needed-package-license-present",
+    "sourceResolution": null,
+    "documents": [
+      {
+        "path": "LICENSE",
+        "sha256": "91fbc1a9b888a07fd788cd24faa60db542f981b56eabe72e4d6439488869c52a",
+        "bytes": 1475
+      }
+    ],
+    "sourceDocuments": [],
+    "sourceAttempts": [],
+    "errors": [],
+    "attributionScope": "Bundled documents first; fallback checks standard repository-root names only. A collected LICENSE does not establish complete attribution. Packaged licenses may omit source NOTICE files; those are not probed when a package license is present."
+  },
+  {
+    "id": "Google.Apis.Auth",
+    "version": "1.76.0",
+    "source": "restored-nupkg",
+    "packagePath": "google.apis.auth/1.76.0/google.apis.auth.1.76.0.nupkg",
+    "nupkgSha256": "8ca7c19a96433de942ef4030987a307f3b4cce57d2f34b88cf093fd8b0bb7363",
+    "nuspecPath": "Google.Apis.Auth.nuspec",
+    "licenseType": "expression",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/googleapis/google-api-dotnet-client",
+      "commit": "dd7f8ffe5a9aa3b9b07174dc03faf0f3289e7e24"
+    },
+    "status": "original-license-collected",
+    "declaredLicenseFileMissing": false,
+    "sourceRetrieval": "not-needed-package-license-present",
+    "sourceResolution": null,
+    "documents": [
+      {
+        "path": "LICENSE",
+        "sha256": "bdf05fcda86cf1f01f0fd0a7e27b9ae9060855e58a494e5158cf769b95fee1f3",
+        "bytes": 9870
+      }
+    ],
+    "sourceDocuments": [],
+    "sourceAttempts": [],
+    "errors": [],
+    "attributionScope": "Bundled documents first; fallback checks standard repository-root names only. A collected LICENSE does not establish complete attribution. Packaged licenses may omit source NOTICE files; those are not probed when a package license is present."
+  },
+  {
+    "id": "Google.Apis.Core",
+    "version": "1.76.0",
+    "source": "restored-nupkg",
+    "packagePath": "google.apis.core/1.76.0/google.apis.core.1.76.0.nupkg",
+    "nupkgSha256": "7a72ff414630a2eb78a52f2e6eee7a3f75af57425cecbb41fe66279a8d524a84",
+    "nuspecPath": "Google.Apis.Core.nuspec",
+    "licenseType": "expression",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/googleapis/google-api-dotnet-client",
+      "commit": "dd7f8ffe5a9aa3b9b07174dc03faf0f3289e7e24"
+    },
+    "status": "original-license-collected",
+    "declaredLicenseFileMissing": false,
+    "sourceRetrieval": "not-needed-package-license-present",
+    "sourceResolution": null,
+    "documents": [
+      {
+        "path": "LICENSE",
+        "sha256": "bdf05fcda86cf1f01f0fd0a7e27b9ae9060855e58a494e5158cf769b95fee1f3",
+        "bytes": 9870
+      }
+    ],
+    "sourceDocuments": [],
+    "sourceAttempts": [],
+    "errors": [],
+    "attributionScope": "Bundled documents first; fallback checks standard repository-root names only. A collected LICENSE does not establish complete attribution. Packaged licenses may omit source NOTICE files; those are not probed when a package license is present."
+  },
+  {
+    "id": "Google.Apis.Storage.v1",
+    "version": "1.76.0.4250",
+    "source": "restored-nupkg",
+    "packagePath": "google.apis.storage.v1/1.76.0.4250/google.apis.storage.v1.1.76.0.4250.nupkg",
+    "nupkgSha256": "a337aa6974991b24c4fe7a33586b6be9d6a8e03050a43d7e011ee0ebf0b19611",
+    "nuspecPath": "Google.Apis.Storage.v1.nuspec",
+    "licenseType": "expression",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/google/google-api-dotnet-client",
+      "commit": "6424a3bfb0c1f176917d8bc171087c8c006ef354"
+    },
+    "status": "original-license-collected",
+    "declaredLicenseFileMissing": false,
+    "sourceRetrieval": "not-needed-package-license-present",
+    "sourceResolution": null,
+    "documents": [
+      {
+        "path": "LICENSE",
+        "sha256": "bdf05fcda86cf1f01f0fd0a7e27b9ae9060855e58a494e5158cf769b95fee1f3",
+        "bytes": 9870
+      }
+    ],
+    "sourceDocuments": [],
+    "sourceAttempts": [],
+    "errors": [],
+    "attributionScope": "Bundled documents first; fallback checks standard repository-root names only. A collected LICENSE does not establish complete attribution. Packaged licenses may omit source NOTICE files; those are not probed when a package license is present."
+  },
+  {
+    "id": "Google.Apis",
+    "version": "1.76.0",
+    "source": "restored-nupkg",
+    "packagePath": "google.apis/1.76.0/google.apis.1.76.0.nupkg",
+    "nupkgSha256": "695a9563330bd18e0f284b733bbc7e013b5da3fda6cd1447e43bdd50bb3dae02",
+    "nuspecPath": "Google.Apis.nuspec",
+    "licenseType": "expression",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/googleapis/google-api-dotnet-client",
+      "commit": "dd7f8ffe5a9aa3b9b07174dc03faf0f3289e7e24"
+    },
+    "status": "original-license-collected",
+    "declaredLicenseFileMissing": false,
+    "sourceRetrieval": "not-needed-package-license-present",
+    "sourceResolution": null,
+    "documents": [
+      {
+        "path": "LICENSE",
+        "sha256": "bdf05fcda86cf1f01f0fd0a7e27b9ae9060855e58a494e5158cf769b95fee1f3",
+        "bytes": 9870
+      }
+    ],
+    "sourceDocuments": [],
+    "sourceAttempts": [],
+    "errors": [],
+    "attributionScope": "Bundled documents first; fallback checks standard repository-root names only. A collected LICENSE does not establish complete attribution. Packaged licenses may omit source NOTICE files; those are not probed when a package license is present."
+  },
+  {
+    "id": "Google.Cloud.Storage.V1",
+    "version": "5.1.0",
+    "source": "restored-nupkg",
+    "packagePath": "google.cloud.storage.v1/5.1.0/google.cloud.storage.v1.5.1.0.nupkg",
+    "nupkgSha256": "568d34bba49a8957cb326e4f9490aefe0763f144df15e3a18643afb404706e5c",
+    "nuspecPath": "Google.Cloud.Storage.V1.nuspec",
+    "licenseType": "expression",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/googleapis/google-cloud-dotnet",
+      "commit": "25bcc68b02f1b1324cfc0d4501749532ad98951c"
+    },
+    "status": "original-license-collected",
+    "declaredLicenseFileMissing": false,
+    "sourceRetrieval": "not-needed-package-license-present",
+    "sourceResolution": null,
+    "documents": [
+      {
+        "path": "LICENSE",
+        "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+        "bytes": 11358
+      }
+    ],
+    "sourceDocuments": [],
+    "sourceAttempts": [],
+    "errors": [],
+    "attributionScope": "Bundled documents first; fallback checks standard repository-root names only. A collected LICENSE does not establish complete attribution. Packaged licenses may omit source NOTICE files; those are not probed when a package license is present."
+  },
+  {
     "id": "Microsoft.AspNetCore.App.Internal.Assets",
     "version": "11.0.1",
     "source": "restored-nupkg",
@@ -69,6 +286,145 @@
         "status": "collected"
       }
     ],
+    "errors": [],
+    "attributionScope": "Bundled documents first; fallback checks standard repository-root names only. A collected LICENSE does not establish complete attribution. Packaged licenses may omit source NOTICE files; those are not probed when a package license is present."
+  },
+  {
+    "id": "Microsoft.Bcl.AsyncInterfaces",
+    "version": "6.0.0",
+    "source": "restored-nupkg",
+    "packagePath": "microsoft.bcl.asyncinterfaces/6.0.0/microsoft.bcl.asyncinterfaces.6.0.0.nupkg",
+    "nupkgSha256": "e3df87fe2170a7e01f0880af59caa8f6eb380b3c40a4f282dfb43912aaf0f895",
+    "nuspecPath": "Microsoft.Bcl.AsyncInterfaces.nuspec",
+    "licenseType": "expression",
+    "license": "MIT",
+    "licenseUrl": "https://licenses.nuget.org/MIT",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/dotnet/runtime",
+      "commit": "4822e3c3aa77eb82b2fb33c9321f923cf11ddde6"
+    },
+    "status": "original-license-collected",
+    "declaredLicenseFileMissing": false,
+    "sourceRetrieval": "not-needed-package-license-present",
+    "sourceResolution": null,
+    "documents": [
+      {
+        "path": "LICENSE.TXT",
+        "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b",
+        "bytes": 1139
+      },
+      {
+        "path": "THIRD-PARTY-NOTICES.TXT",
+        "sha256": "a6344bfb229bc08d1071cec400eea216e307439f961c5943ec1b56d2245acb95",
+        "bytes": 46990
+      }
+    ],
+    "sourceDocuments": [],
+    "sourceAttempts": [],
+    "errors": [],
+    "attributionScope": "Bundled documents first; fallback checks standard repository-root names only. A collected LICENSE does not establish complete attribution. Packaged licenses may omit source NOTICE files; those are not probed when a package license is present."
+  },
+  {
+    "id": "Newtonsoft.Json",
+    "version": "13.0.4",
+    "source": "restored-nupkg",
+    "packagePath": "newtonsoft.json/13.0.4/newtonsoft.json.13.0.4.nupkg",
+    "nupkgSha256": "f09081d457405baf35a973fa0c50d6bf272ed683f2568c5a620a49da952f6529",
+    "nuspecPath": "Newtonsoft.Json.nuspec",
+    "licenseType": "expression",
+    "license": "MIT",
+    "licenseUrl": "https://licenses.nuget.org/MIT",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/JamesNK/Newtonsoft.Json",
+      "commit": "4e13299d4b0ec96bd4df9954ef646bd2d1b5bf2a"
+    },
+    "status": "original-license-collected",
+    "declaredLicenseFileMissing": false,
+    "sourceRetrieval": "not-needed-package-license-present",
+    "sourceResolution": null,
+    "documents": [
+      {
+        "path": "LICENSE.md",
+        "sha256": "b98a397897ff55f76cddc380041507a95a896b2946e0188703bf0496793d6516",
+        "bytes": 1104
+      }
+    ],
+    "sourceDocuments": [],
+    "sourceAttempts": [],
+    "errors": [],
+    "attributionScope": "Bundled documents first; fallback checks standard repository-root names only. A collected LICENSE does not establish complete attribution. Packaged licenses may omit source NOTICE files; those are not probed when a package license is present."
+  },
+  {
+    "id": "System.CodeDom",
+    "version": "7.0.0",
+    "source": "restored-nupkg",
+    "packagePath": "system.codedom/7.0.0/system.codedom.7.0.0.nupkg",
+    "nupkgSha256": "ec83eddfd718fb48f465c46bfc9e39c4fb448e749775427fe5a8b779b6984221",
+    "nuspecPath": "System.CodeDom.nuspec",
+    "licenseType": "expression",
+    "license": "MIT",
+    "licenseUrl": "https://licenses.nuget.org/MIT",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/dotnet/runtime",
+      "commit": "d099f075e45d2aa6007a22b71b45a08758559f80"
+    },
+    "status": "original-license-collected",
+    "declaredLicenseFileMissing": false,
+    "sourceRetrieval": "not-needed-package-license-present",
+    "sourceResolution": null,
+    "documents": [
+      {
+        "path": "LICENSE.TXT",
+        "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b",
+        "bytes": 1139
+      },
+      {
+        "path": "THIRD-PARTY-NOTICES.TXT",
+        "sha256": "e5263d73f2fcb1ee8fa2d4e5439cc0052d02f8a4910816977b8834359e3fe689",
+        "bytes": 63076
+      }
+    ],
+    "sourceDocuments": [],
+    "sourceAttempts": [],
+    "errors": [],
+    "attributionScope": "Bundled documents first; fallback checks standard repository-root names only. A collected LICENSE does not establish complete attribution. Packaged licenses may omit source NOTICE files; those are not probed when a package license is present."
+  },
+  {
+    "id": "System.Management",
+    "version": "7.0.2",
+    "source": "restored-nupkg",
+    "packagePath": "system.management/7.0.2/system.management.7.0.2.nupkg",
+    "nupkgSha256": "6c9db520b41f6c76fc997db09d587b58ffc8a7b81d54f230f816a642e89f4d56",
+    "nuspecPath": "System.Management.nuspec",
+    "licenseType": "expression",
+    "license": "MIT",
+    "licenseUrl": "https://licenses.nuget.org/MIT",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/dotnet/runtime",
+      "commit": "5b20af47d99620150c53eaf5db8636fdf730b126"
+    },
+    "status": "original-license-collected",
+    "declaredLicenseFileMissing": false,
+    "sourceRetrieval": "not-needed-package-license-present",
+    "sourceResolution": null,
+    "documents": [
+      {
+        "path": "LICENSE.TXT",
+        "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b",
+        "bytes": 1139
+      },
+      {
+        "path": "THIRD-PARTY-NOTICES.TXT",
+        "sha256": "e5263d73f2fcb1ee8fa2d4e5439cc0052d02f8a4910816977b8834359e3fe689",
+        "bytes": 63076
+      }
+    ],
+    "sourceDocuments": [],
+    "sourceAttempts": [],
     "errors": [],
     "attributionScope": "Bundled documents first; fallback checks standard repository-root names only. A collected LICENSE does not establish complete attribution. Packaged licenses may omit source NOTICE files; those are not probed when a package license is present."
   }

@@ -4,4 +4,9 @@
     <NoDefaultLaunchSettingsFile>True</NoDefaultLaunchSettingsFile>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Google.Cloud.Storage.V1" Version="5.1.0" />
+    <EmbeddedResource Include="../flags.example.json" LogicalName="flags.example.json" />
+  </ItemGroup>
+
 </Project>

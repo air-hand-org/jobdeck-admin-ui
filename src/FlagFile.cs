@@ -3,9 +3,13 @@ using System.Security.Cryptography;
 
 namespace Admin;
 
-public sealed class FlagFile(string path)
+public sealed class FlagFile(string path) : IFlagStore
 {
     private readonly Lock gate = new();
+
+    ValueTask<(JsonObject Flags, string Revision)> IFlagStore.ReadAsync() => new(Read());
+
+    ValueTask<bool> IFlagStore.TryChangeAsync(string key, string revision) => new(TryChange(key, revision));
 
     public static string? Next(string key, JsonNode? node)
     {
@@ -52,8 +56,6 @@ public sealed class FlagFile(string path)
     public (JsonObject Flags, string Revision) Read()
     {
         var bytes = File.ReadAllBytes(path);
-        var root = JsonNode.Parse(bytes, null, new() { AllowDuplicateProperties = false });
-        var flags = root?["flags"]?.AsObject() ?? throw new InvalidDataException();
-        return (flags, Convert.ToHexString(SHA256.HashData(bytes)));
+        return (FlagDocument.Parse(bytes), Convert.ToHexString(SHA256.HashData(bytes)));
     }
 }
