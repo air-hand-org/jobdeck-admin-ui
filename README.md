@@ -8,7 +8,7 @@ ASPNETCORE_ENVIRONMENT=Development ASPNETCORE_URLS=http://127.0.0.1:5187 FlagsPa
 
 Open http://127.0.0.1:5187/flags. Only enabled, untargeted flags with boolean `on` and `off` variants are editable. Changes replace the local file; use a single writer. Reload after a conflict.
 
-Use `ASPNETCORE_URLS` for an explicit address, `PORT` to listen on all IPv4 interfaces, or standard ASP.NET Core HTTP port settings. Keep the unauthenticated backend on a trusted development network behind a local proxy. Mount the parent directory of `FlagsPath` so atomic file replacement works. Run `bash smoke.sh` with the app stopped to test against a temporary copy.
+Use `ASPNETCORE_HTTP_PORTS` for a port or `ASPNETCORE_URLS` for an explicit address. Keep the unauthenticated backend on a trusted development network behind a local proxy. Mount the parent directory of `FlagsPath` so atomic file replacement works. Run `bash smoke.sh` with the app stopped to test against a temporary copy.
 
 Run `make licenses` to refresh the original NuGet license and notice documents
 for `src/Admin.csproj` under [`third_party/licenses/nuget`](third_party/licenses/nuget).
