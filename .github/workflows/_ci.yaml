@@ -22,10 +22,10 @@ jobs:
         run: make image
       - name: Verify offline startup with the development guard enabled
         run: |
-          id=$(docker run -d --network none -e ASPNETCORE_ENVIRONMENT=Development jobdeck-admin-ui:ci)
+          id=$(docker run -d --network none -e ASPNETCORE_ENVIRONMENT=Development -e ASPNETCORE_HTTP_PORTS=8091 jobdeck-admin-ui:ci)
           trap 'docker rm -f "$id"' EXIT
           for attempt in {1..20}; do
-            if docker logs "$id" 2>&1 | grep -Fq 'Now listening on: http://127.0.0.1:5187'; then
+            if docker logs "$id" 2>&1 | grep -Eq 'Now listening on: http://(0\.0\.0\.0|\[::\]):8091$'; then
               exit 0
             fi
             sleep 1

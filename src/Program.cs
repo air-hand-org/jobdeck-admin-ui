@@ -6,8 +6,6 @@ if (!builder.Environment.IsDevelopment())
     throw new InvalidOperationException("Local development only. No authentication configured.");
 }
 
-builder.WebHost.ConfigureKestrel(server => server.Listen(System.Net.IPAddress.Loopback, 5187));
-builder.Configuration["AllowedHosts"] = "127.0.0.1;localhost";
 builder.Services.AddRazorComponents();
 builder.Services.AddSingleton(new FlagFile(Path.GetFullPath(builder.Configuration["FlagsPath"] ?? "flags.json")));
 var app = builder.Build();
