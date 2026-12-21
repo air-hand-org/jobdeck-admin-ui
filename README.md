@@ -8,7 +8,19 @@ ASPNETCORE_ENVIRONMENT=Development ASPNETCORE_URLS=http://127.0.0.1:5187 FlagsPa
 
 Open http://127.0.0.1:5187/flags. Only enabled, untargeted flags with boolean `on` and `off` variants are editable. Changes replace the local file; use a single writer. Reload after a conflict.
 
-Use `ASPNETCORE_HTTP_PORTS` for a port or `ASPNETCORE_URLS` for an explicit address. Keep the unauthenticated backend on a trusted development network behind a local proxy. Mount the parent directory of `FlagsPath` so atomic file replacement works. Run `bash smoke.sh` with the app stopped to test against a temporary copy.
+For emulator-backed flags, start fake-gcs-server (tested with v1.56.1) before the app and set
+`STORAGE_EMULATOR_HOST=http://host:port` to its client-reachable address and
+`FLAGS_BUCKET=jobdeck-flags` (the default). No Google credentials are used.
+At startup the app creates the bucket and seeds a missing `flags.json` from the
+bundled example. It never reseeds an existing object, and writes use the object
+generation to reject stale edits. Use persistent emulator storage if edits must
+survive emulator restarts. Leave `STORAGE_EMULATOR_HOST` unset to use `FlagsPath`
+instead; emulator errors do not fall back to the file.
+
+Run `make test-gcs` with Docker to test initialization, concurrent edits, stored JSON and
+app restart persistence against a disposable fake-gcs-server. CI runs this separately from `make test`.
+
+Use `ASPNETCORE_HTTP_PORTS` for a port or `ASPNETCORE_URLS` for an explicit address. Keep the unauthenticated backend on a trusted development network behind a local proxy. Mount the parent directory of `FlagsPath` so atomic file replacement works. Run `make test` with the app stopped to test against a temporary copy.
 
 Run `make licenses` to refresh the original NuGet license and notice documents
 for `src/Admin.csproj` under [`third_party/licenses/nuget`](third_party/licenses/nuget).

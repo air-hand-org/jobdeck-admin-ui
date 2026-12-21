@@ -9,6 +9,7 @@ COPY Directory.Build.props ./
 COPY src/Admin.csproj src/
 RUN dotnet restore src/Admin.csproj
 COPY src/ src/
+COPY flags.example.json ./
 RUN dotnet publish src/Admin.csproj --no-restore -c Release -o /out -p:UseAppHost=false
 
 FROM mcr.microsoft.com/dotnet/aspnet:11.0.1-resolute-chiseled-extra AS admin-ui

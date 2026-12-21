@@ -13,10 +13,14 @@ build: cs-build
 fmt: cs-fmt
 
 lint: cs-lint
-	@if [ -f smoke.sh ]; then shellcheck smoke.sh; fi
+	shellcheck tests/*.sh
 
 test: cs-test
-	bash smoke.sh
+	STORAGE_EMULATOR_HOST= bash tests/smoke.sh
+
+.PHONY: test-gcs
+test-gcs:
+	bash tests/gcs.sh
 
 check-clean:
 	@git status --short

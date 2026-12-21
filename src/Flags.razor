@@ -1,8 +1,6 @@
 @page "/flags"
-@inject FlagFile Store
-@{
-    var (flags, revision) = Store.Read();
-}
+@inject IFlagStore Store
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -20,7 +18,7 @@
 <body>
     <small>JOBDECK / ADMIN · LOCAL</small>
     <h1>Feature flags</h1>
-    <p>Changes update the default variant in the local file.</p>
+    <p>Changes update the stored default variant.</p>
     @foreach (var flag in flags)
     {
         <article>
@@ -43,3 +41,10 @@
     }
 </body>
 </html>
+
+@code {
+    private System.Text.Json.Nodes.JsonObject flags = new();
+    private string revision = "";
+
+    protected override async Task OnInitializedAsync() => (flags, revision) = await Store.ReadAsync();
+}
