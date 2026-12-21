@@ -17,10 +17,10 @@ generation to reject stale edits. Use persistent emulator storage if edits must
 survive emulator restarts. Leave `STORAGE_EMULATOR_HOST` unset to use `FlagsPath`
 instead; emulator errors do not fall back to the file.
 
-To exercise HTTP editing and restart persistence with no browser, run `bash smoke.sh`
-with those environment variables pointing at a disposable, empty emulator bucket.
+Run `make test-gcs` with Docker to test initialization, concurrent edits, stored JSON and
+app restart persistence against a disposable fake-gcs-server. CI runs this separately from `make test`.
 
-Use `ASPNETCORE_HTTP_PORTS` for a port or `ASPNETCORE_URLS` for an explicit address. Keep the unauthenticated backend on a trusted development network behind a local proxy. Mount the parent directory of `FlagsPath` so atomic file replacement works. Run `bash smoke.sh` with the app stopped to test against a temporary copy.
+Use `ASPNETCORE_HTTP_PORTS` for a port or `ASPNETCORE_URLS` for an explicit address. Keep the unauthenticated backend on a trusted development network behind a local proxy. Mount the parent directory of `FlagsPath` so atomic file replacement works. Run `make test` with the app stopped to test against a temporary copy.
 
 Run `make licenses` to refresh the original NuGet license and notice documents
 for `src/Admin.csproj` under [`third_party/licenses/nuget`](third_party/licenses/nuget).

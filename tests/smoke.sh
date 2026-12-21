@@ -11,7 +11,12 @@ start() {
     pid=$!
 }
 start
-trap 'kill "$pid" || true' EXIT
+cleanup() {
+    kill "$pid" || true
+    wait "$pid" || true
+    rm -rf "$work"
+}
+trap cleanup EXIT
 curl -fsS --max-time 10 --retry 5 --retry-connrefused -c "$work/cookies" "$url/flags" -o "$work/page"
 grep -q cloudsql-retry-suppression "$work/page"
 grep -q 'Turn on' "$work/page"
@@ -42,6 +47,8 @@ fi
 test "$(change)" = 409
 if [[ -n ${STORAGE_EMULATOR_HOST:-} ]]; then
     test ! -e "$work/flags.json"
+    curl -fsS "$STORAGE_EMULATOR_HOST/storage/v1/b/${FLAGS_BUCKET:-jobdeck-flags}/o/flags.json?alt=media" -o "$work/stored.json"
+    grep -Eq '"defaultVariant": *"on"' "$work/stored.json"
     kill "$pid"
     wait "$pid" || true
     start
