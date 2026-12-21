@@ -2,6 +2,10 @@
 include ./mkfiles/cs.mk
 include ./mkfiles/licenses.mk
 
+.PHONY: setup
+setup:
+	@aqua i && mise i
+
 .PHONY: image
 image:
 	docker build --load --tag jobdeck-admin-ui:ci .
