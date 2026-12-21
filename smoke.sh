@@ -4,7 +4,7 @@ dotnet build src -c Release
 work=$(mktemp -d)
 cp flags.example.json "$work/flags.json"
 url=http://127.0.0.1:5187
-ASPNETCORE_ENVIRONMENT=Development FlagsPath="$work/flags.json" dotnet src/bin/Release/net11.0/Admin.dll &
+ASPNETCORE_ENVIRONMENT=Development ASPNETCORE_URLS="$url" FlagsPath="$work/flags.json" dotnet src/bin/Release/net11.0/Admin.dll &
 pid=$!
 trap 'kill "$pid" || true' EXIT
 curl -fsS --retry 5 --retry-connrefused -c "$work/cookies" "$url/flags" -o "$work/page"

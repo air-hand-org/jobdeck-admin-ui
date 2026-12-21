@@ -6,8 +6,15 @@ if (!builder.Environment.IsDevelopment())
     throw new InvalidOperationException("Local development only. No authentication configured.");
 }
 
-builder.WebHost.ConfigureKestrel(server => server.Listen(System.Net.IPAddress.Loopback, 5187));
-builder.Configuration["AllowedHosts"] = "127.0.0.1;localhost";
+if (string.IsNullOrWhiteSpace(builder.Configuration["urls"]) && builder.Configuration["PORT"] is string port)
+{
+    if (!int.TryParse(port, out var number) || number is < 1 or > 65535)
+    {
+        throw new InvalidOperationException("PORT must be between 1 and 65535.");
+    }
+    builder.WebHost.UseUrls($"http://0.0.0.0:{number}");
+}
+
 builder.Services.AddRazorComponents();
 builder.Services.AddSingleton(new FlagFile(Path.GetFullPath(builder.Configuration["FlagsPath"] ?? "flags.json")));
 var app = builder.Build();
