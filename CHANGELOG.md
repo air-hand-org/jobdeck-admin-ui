@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/air-hand-org/jobdeck-admin-ui/compare/v1.3.0...v1.4.0) (2026-12-24)
+
+
+### Features
+
+* seed a disabled demo hello flag ([#17](https://github.com/air-hand-org/jobdeck-admin-ui/issues/17)) ([e8861b1](https://github.com/air-hand-org/jobdeck-admin-ui/commit/e8861b1d3b41b6f1c65fe26f2eb9125f15d72bc9))
+
 ## [1.3.0](https://github.com/air-hand-org/jobdeck-admin-ui/compare/v1.2.0...v1.3.0) (2026-12-21)
 
 
