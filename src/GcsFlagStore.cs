@@ -67,18 +67,29 @@ internal sealed class GcsFlagStore(StorageClient client, string bucket) : IFlagS
             catch (GoogleApiException ex) when (ex.HttpStatusCode == HttpStatusCode.NotFound)
             {
                 seed.Position = 0;
-                if (await UploadAsync(seed, 0)) return;
+                if (await UploadAsync(seed, 0))
+                {
+                    return;
+                }
+
                 continue;
             }
 
             var changed = false;
             foreach (var (key, definition) in defaults)
             {
-                if (flags.ContainsKey(key)) continue;
+                if (flags.ContainsKey(key))
+                {
+                    continue;
+                }
+
                 flags.Add(key, definition?.DeepClone());
                 changed = true;
             }
-            if (!changed || await WriteAsync(flags, revision)) return;
+            if (!changed || await WriteAsync(flags, revision))
+            {
+                return;
+            }
         }
         throw new InvalidOperationException("Could not initialize flags after repeated concurrent edits.");
     }
