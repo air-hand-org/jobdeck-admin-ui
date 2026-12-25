@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/air-hand-org/jobdeck-admin-ui/compare/v1.4.0...v1.5.0) (2026-12-25)
+
+
+### Features
+
+* add missing bundled flags to persistent emulator storage on startup ([#21](https://github.com/air-hand-org/jobdeck-admin-ui/issues/21)) ([6bfab24](https://github.com/air-hand-org/jobdeck-admin-ui/commit/6bfab247737f47089cd939276af6c9c74e2e144a))
+
 ## [1.4.0](https://github.com/air-hand-org/jobdeck-admin-ui/compare/v1.3.0...v1.4.0) (2026-12-24)
 
 
