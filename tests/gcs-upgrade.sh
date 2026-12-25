@@ -22,17 +22,6 @@ restart() {
     trap - EXIT
 }
 restart
-curl -fsS "$object?alt=media" | python3 -c '
-import json, sys
-data = json.load(sys.stdin)
-assert data["metadata"]["owner"] == "local"
-flags = data["flags"]
-assert flags["local-only"]["state"] == "DISABLED"
-assert flags["cloudsql-retry-suppression"]["defaultVariant"] == "on"
-assert flags["demo-hello-enabled"]["defaultVariant"] == "off"'
-generation() {
-    curl -fsS "$object" | python3 -c 'import json,sys; print(json.load(sys.stdin)["generation"])'
-}
-before=$(generation)
+before=$(curl -fsS "$object")
 restart
-test "$before" = "$(generation)"
+printf '%s' "$before" | dotnet run --file tests/VerifyUpgrade.cs -- "$object"
