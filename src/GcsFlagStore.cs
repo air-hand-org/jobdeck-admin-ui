@@ -50,16 +50,37 @@ internal sealed class GcsFlagStore(StorageClient client, string bucket) : IFlagS
             }
         }
 
-        try
+        using var seed = typeof(GcsFlagStore).Assembly.GetManifestResourceStream("flags.example.json")
+            ?? throw new InvalidOperationException("Bundled flags.example.json is missing.");
+        var defaults = (await JsonNode.ParseAsync(seed))?["flags"]?.AsObject()
+            ?? throw new InvalidDataException("Bundled flags.example.json has no flags.");
+
+        // A competing editor may win the conditional write. Merge again from its revision.
+        for (var attempt = 0; attempt < 3; attempt++)
         {
-            await client.GetObjectAsync(bucket, ObjectName);
+            JsonObject flags;
+            string revision;
+            try
+            {
+                (flags, revision) = await ReadAsync();
+            }
+            catch (GoogleApiException ex) when (ex.HttpStatusCode == HttpStatusCode.NotFound)
+            {
+                seed.Position = 0;
+                if (await UploadAsync(seed, 0)) return;
+                continue;
+            }
+
+            var changed = false;
+            foreach (var (key, definition) in defaults)
+            {
+                if (flags.ContainsKey(key)) continue;
+                flags.Add(key, definition?.DeepClone());
+                changed = true;
+            }
+            if (!changed || await WriteAsync(flags, revision)) return;
         }
-        catch (GoogleApiException ex) when (ex.HttpStatusCode == HttpStatusCode.NotFound)
-        {
-            using var seed = typeof(GcsFlagStore).Assembly.GetManifestResourceStream("flags.example.json")
-                ?? throw new InvalidOperationException("Bundled flags.example.json is missing.");
-            await UploadAsync(seed, 0);
-        }
+        throw new InvalidOperationException("Could not initialize flags after repeated concurrent edits.");
     }
 
     public async ValueTask<(JsonObject Flags, string Revision)> ReadAsync()
@@ -78,6 +99,11 @@ internal sealed class GcsFlagStore(StorageClient client, string bucket) : IFlagS
             return false;
         }
         flags[key]!["defaultVariant"] = next;
+        return await WriteAsync(flags, current);
+    }
+
+    private async Task<bool> WriteAsync(JsonObject flags, string current)
+    {
         using var data = new MemoryStream(Encoding.UTF8.GetBytes(flags.Root.ToJsonString(new JsonSerializerOptions { WriteIndented = true })));
         return await UploadAsync(data, long.Parse(current, CultureInfo.InvariantCulture));
     }
