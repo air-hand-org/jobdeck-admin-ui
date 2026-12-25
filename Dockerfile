@@ -5,7 +5,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libicu76 \
     && rm -rf /var/lib/apt/lists/*
 COPY mise.toml global.json ./
 RUN mise install dotnet && mise reshim
-COPY Directory.Build.props ./
+COPY Directory.Build.props .editorconfig ./
 COPY src/Admin.csproj src/
 RUN dotnet restore src/Admin.csproj
 COPY src/ src/

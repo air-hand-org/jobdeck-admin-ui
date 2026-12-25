@@ -12,8 +12,9 @@ For emulator-backed flags, start fake-gcs-server (tested with v1.56.1) before th
 `STORAGE_EMULATOR_HOST=http://host:port` to its client-reachable address and
 `FLAGS_BUCKET=jobdeck-flags` (the default). No Google credentials are used.
 At startup the app creates the bucket and seeds a missing `flags.json` from the
-bundled example. It never reseeds an existing object, and writes use the object
-generation to reject stale edits. Use persistent emulator storage if edits must
+bundled example. On restart it adds only missing flag keys, preserving existing
+definitions and local-only flags. If no keys are missing it skips the write.
+Writes use the object generation to reject stale edits. Use persistent emulator storage if edits must
 survive emulator restarts. Leave `STORAGE_EMULATOR_HOST` unset to use `FlagsPath`
 instead; emulator errors do not fall back to the file.
 

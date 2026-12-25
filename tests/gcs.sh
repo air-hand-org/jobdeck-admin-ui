@@ -8,3 +8,4 @@ export STORAGE_EMULATOR_HOST="http://$address"
 export FLAGS_BUCKET=jobdeck-test
 curl -fsS --retry 5 --retry-connrefused --max-time 5 "$STORAGE_EMULATOR_HOST/storage/v1/b" >/dev/null
 bash tests/smoke.sh
+bash tests/gcs-upgrade.sh

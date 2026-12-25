@@ -2,6 +2,7 @@
 !mise.toml
 !global.json
 !Directory.Build.props
+!.editorconfig
 !flags.example.json
 !src/**
 !third_party/licenses/**
